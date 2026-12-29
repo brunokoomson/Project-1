@@ -15,10 +15,36 @@
     <a href="contact.html" aria-current="page">Contact</a>
   </nav>
 </header>
-<main>
+<main class="contact">
   <h1>Say <em>hello</em></h1>
-  <p>Have a question or just want to introduce yourself? Send me an email.</p>
-  <a class="button" href="mailto:hello@example.com">hello@example.com</a>
+  <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+    <label>Name
+      <input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*">
+    </label>
+    <label>Email
+      <input type="email" name="email" autocomplete="email" required maxlength="254">
+    </label>
+    <label class="wide">Message
+      <textarea name="message" rows="5" required></textarea>
+    </label>
+    <div class="wide actions">
+      <small id="note">Send opens a draft in your email app for you to review and send.</small>
+      <button class="button" type="submit" aria-describedby="note">Send</button>
+    </div>
+  </form>
 </main>
+<script>
+  const form = document.querySelector('form');
+  const message = form.elements.message;
+  message.addEventListener('input', () => {
+    message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.');
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const { name, email } = form.elements;
+    const body = [message.value.trim(), '', name.value.trim(), email.value].join('\r\n');
+    window.location.href = form.action + '?subject=Website%20message&body=' + encodeURIComponent(body);
+  });
+</script>
 </body>
 </html>

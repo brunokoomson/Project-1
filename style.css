@@ -14,3 +14,19 @@ p{max-width:46ch;margin:22px auto 0;color:#50645e;font-size:clamp(16px,1.5vw,19p
 .button:hover{background:#28483e}
 .button:after{content:" ↗";margin-left:10px}
 @media(max-width:540px){header{padding:20px 0}.brand{font-size:22px}nav{font-size:14px}em{display:block}}
+.contact{width:min(90%,620px);padding:36px 0 10vh}
+.contact h1{font-size:clamp(46px,7vw,78px)}
+.contact em{display:inline}
+.contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;padding:clamp(20px,4vw,34px);background:#fcfbf5;border:1px solid #d5ddd4;border-radius:24px;text-align:left;box-shadow:0 12px 36px #304b4410}
+.contact label{font-size:15px;font-weight:600}
+.contact input,.contact textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #91a99d;border-radius:10px;background:#f5f7f1;color:inherit;font:400 16px/1.5 "Segoe UI",sans-serif}
+.contact textarea{resize:vertical;min-height:110px}
+.contact form :focus-visible{outline:3px solid #59796b;outline-offset:3px}
+.wide{grid-column:1/-1}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.actions small{max-width:36ch;color:#50645e}
+.actions button{margin:0;border:0;cursor:pointer;white-space:nowrap;font-family:inherit}
+@media(max-width:540px){
+  .contact form{grid-template-columns:minmax(0,1fr)}
+  .actions{flex-direction:column;align-items:stretch}
+}
