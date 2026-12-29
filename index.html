@@ -2,23 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home | Bruno</title>
 <link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="index.html">Bruno.</a>
-  <nav aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
+<header><div class="wrap bar"><a class="logo" href="index.html">Bruno<span>.</span></a>
+<button id="toggle" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+<nav id="menu" aria-label="Main">
+<a href="index.html" aria-current="page">Home</a>
+<a href="about.html" >About</a>
+<a href="projects.html" >Projects</a>
+<a href="index.html#portfolio" >Portfolio</a>
+<a href="gallery.html" >Gallery</a>
+<a href="index.html#blog" >Blog</a>
+<a href="contact.html" >Contact</a>
+</nav></div></header>
 <main>
-  <h1>Hi, my name is <em>BRUNO!</em></h1>
-  
-  <a class="button" href="about.html">About me</a>
-</main>
-</body>
-</html>
+<section class="hero"><div class="wrap"><div class="label">Personal blog &amp; portfolio</div>
+<h1>Hi, my name is<br><em>BRUNO!</em></h1>
+<p>I write about building web and mobile apps, managing logistics and publishing online.</p>
+<a class="button" href="#portfolio">Explore my portfolio ↓</a> <a class="textlink" href="about.html">About me ↗</a></div></section>
+<section class="wrap block" id="portfolio"><h2>My portfolio</h2><div class="grid"><a class="card" href="projects.html#IT"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M14 3l-4 18"/></svg><h3>IT portfolio</h3><div>Web application development</div><div>Mobile application development</div><b>View concept ↗</b></a>
+<a class="card" href="projects.html#Logistics"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5M12 12v11M7 4.5l10 5v5"/></svg><h3>Logistics skills</h3><div>Transportation management</div><div>Stock control management</div><b>View concept ↗</b></a>
+<a class="card" href="projects.html#CMS"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Content management systems</h3><div>WordPress</div><div>Joomla</div><div>Drupal</div><b>View concept ↗</b></a></div></section>
+<section class="wrap block" id="blog"><h2>From the blog</h2>
+<details><summary><span class="label">IT</span>What happens when a driver loses signal?</summary><p>A driver taps “Delivered” in a loading bay with no reception. A spinning button leaves them guessing. Did the tap work? Should they try again?</p><p>A better design saves the update on the device first. Show “Saved on this phone” beside the stop, then switch to “Synced” when the server confirms receipt. Give each update a unique reference so retries only count once.</p><p>Test it by switching on airplane mode, confirming a stop and closing the app. Reopen it before reconnecting. The driver should still see the update.</p></details>
+<details><summary><span class="label">Logistics</span>How many units can you promise?</summary><p>A shelf holds 40 units. A driver will collect 12 this afternoon and three more are waiting for a damage check. A stock screen showing only “40” invites a costly mistake.</p><p>Separate the physical count from the available count. In this example, 40 on hand minus 12 reserved and three on hold leaves 25 available.</p><p>When the driver collects the 12, reduce both the physical count and the reservation. You now have 28 on hand and still have 25 available. That last number is a useful check on the handover.</p></details>
+<details><summary><span class="label">CMS</span>Try one article before choosing a CMS</summary><p>Take one real article, including its awkward parts. A long headline, a photo credit and a correction after publication make a much better test than a blank page.</p><p>Ask an author to draft it, an editor to revise it and a publisher to schedule it. Repeat the exercise in WordPress, Joomla and Drupal. Note where someone needs help or broader permissions.</p><p>Finally, restore an earlier version. How easily can the editor see what changed? That answer may matter more to a busy team than the number of templates on offer.</p></details></section></main>
+<footer><div class="wrap bar"><span>© Bruno</span><nav aria-label="Footer"><a href="about.html">About us</a><a href="contact.html">Contact us</a></nav></div></footer>
+</body></html>
