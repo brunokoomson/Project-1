@@ -107,8 +107,8 @@ img{filter:grayscale(1);border-radius:8px}
 .story h1{font-size:clamp(40px,5vw,66px)}
 .story p{line-height:1.8;font-size:19px}
 .story img{max-height:410px;object-fit:cover}
-#portfolio,article{border-top:1px solid #ddd}
-#portfolio{counter-reset:sector}
+#services,article{border-top:1px solid #ddd}
+#services{counter-reset:sector}
 .card{border-radius:8px;position:relative}
 .card:before{counter-increment:sector;content:"0" counter(sector);position:absolute;right:26px;font-size:24px;color:#666}
 .card svg{margin-bottom:20px}
@@ -122,3 +122,24 @@ footer .bar{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.post img{transition:none}}
 
+
+.expertise > section {
+  display:grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap:6%;
+  padding:36px 0;
+  border-top:1px solid #ddd;
+}
+.expertise h3{font-size:clamp(26px,2.6vw,36px);max-width:17ch;margin-bottom:0}
+.expertise p{margin:0 0 18px;line-height:1.75}
+.expertise a{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.expertise a:hover{color:#555}
+@media(max-width:800px){
+  .expertise > section{grid-template-columns:1fr;gap:22px;padding:28px 0}
+}
+
+#services .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#services .card{padding:24px}
+#services h3{font-size:24px}
+@media(max-width:1150px){#services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#services .grid{grid-template-columns:1fr}}
