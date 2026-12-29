@@ -90,7 +90,7 @@ body{background:white;font-family:"Segoe UI",Arial,sans-serif}
 em{font-style:normal}
 .hero,footer{background:#f4f4f4;color:#202124}
 .intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:54px 0}
-.intro img{height:clamp(370px,34vw,485px);object-fit:cover;margin:0}
+.intro img{height:clamp(370px,34vw,485px);object-fit:cover;object-position:center top;margin:0}
 p,.label{color:#555}
 .intro p{max-width:430px}
 h1{font-size:clamp(50px,6.1vw,88px);line-height:1;letter-spacing:-.065em}
@@ -116,7 +116,7 @@ article{padding-top:24px}
 footer .bar{flex-wrap:wrap}
 @media(max-width:1000px){
  .intro{grid-template-columns:1fr;gap:36px;padding:40px 0}
- .intro img{height:clamp(230px,55vw,400px)}
+ .intro img{height:auto;aspect-ratio:5/4;max-width:560px;justify-self:center}
  .grid{gap:36px}
  .logo{font-size:20px}
 }
