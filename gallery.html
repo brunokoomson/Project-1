@@ -18,7 +18,32 @@
 <a href="index.html#blog" >Blog</a>
 <a href="contact.html" >Contact</a>
 </nav></div></header>
-<main class="wrap block"><h1>Gallery</h1><p>One landscape in three shades of grey. Select a print for a closer look.</p><div class="grid"><button class="print"><img src="view0.svg" alt="Layered forest hills and birds in flight">Morning mist ↗</button><button class="print"><img src="view1.svg" alt="Layered forest hills and birds in flight">Twilight ↗</button><button class="print"><img src="view2.svg" alt="Layered forest hills and birds in flight">Sunset ↗</button></div></main>
-<dialog aria-label="Landscape preview"><button>Close ×</button><img alt="Forest landscape"></dialog>
+<main class="wrap block">
+  <h1>Gallery</h1>
+  <p>Explore my four services. Select a photograph to enlarge it.</p>
+  <div class="grid service-gallery">
+    <button class="print" aria-haspopup="dialog">
+      <img src="gallery-web.jpg" alt="Source code on a computer screen" width="1500" height="1000">
+      <span>Web Development</span>
+    </button>
+    <button class="print" aria-haspopup="dialog">
+      <img src="gallery-mobile.jpg" alt="A smartphone displaying a grid of apps" width="1500" height="1000">
+      <span>Mobile App Development</span>
+    </button>
+    <button class="print" aria-haspopup="dialog">
+      <img src="gallery-cms.jpg" alt="A laptop, coffee and notepad on a writing desk" width="1500" height="1000">
+      <span>Content Management Systems (CMS)</span>
+    </button>
+    <button class="print" aria-haspopup="dialog">
+      <img src="gallery-planning.jpg" alt="A team reviewing a project board covered in sticky notes" width="1500" height="1000">
+      <span>Project Management</span>
+    </button>
+  </div>
+</main>
+<dialog aria-labelledby="preview-title">
+  <div><strong id="preview-title"></strong><button type="button">Close ×</button></div>
+  <img alt="">
+</dialog>
 <footer><div class="wrap bar"><span>© Bruno Koomson</span><nav aria-label="Footer"><a href="about.html">About us</a><a href="contact.html">Contact us</a></nav></div></footer>
 </body></html>
+

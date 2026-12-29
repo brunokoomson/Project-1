@@ -25,7 +25,11 @@ const dialog=document.querySelector('dialog');
 if(dialog){
   dialog.querySelector('button').onclick=()=>dialog.close();
   document.querySelectorAll('.print').forEach(btn=>btn.onclick=()=>{
-    dialog.querySelector('img').src=btn.querySelector('img').src;
+    const photo = btn.querySelector('img');
+    const preview = dialog.querySelector('img');
+    preview.src = photo.src;
+    preview.alt = photo.alt;
+    dialog.querySelector('#preview-title').textContent = btn.querySelector('span').textContent;
     dialog.showModal();
   });
 }

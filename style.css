@@ -152,3 +152,14 @@ footer .bar{flex-wrap:wrap}
 #blog h3{font-size:24px}
 @media(max-width:1150px){#blog .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#blog .grid{grid-template-columns:1fr}}
+
+.service-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+.service-gallery img{height:auto}
+.service-gallery span,dialog > div{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.service-gallery span::after{content:"↗";font-weight:400}
+dialog::backdrop{background:#111b}
+dialog button{white-space:nowrap;padding:10px}
+@media(max-width:720px){
+  .service-gallery{grid-template-columns:1fr;gap:30px}
+  .service-gallery .print{font-size:22px}
+}
