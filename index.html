@@ -2,75 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hello, World!</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#171637;color:#fff7df}
-main{position:relative;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
-h1{position:absolute;top:33%;left:50%;transform:translate(-50%,-50%);font:normal min(14vw,22vh)/1 Georgia,serif;letter-spacing:-.075em;margin:0;white-space:nowrap;text-shadow:0 6px 45px #572d5966}
-em{font-weight:normal}
-header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:16px;font:600 11px/1.4 'Segoe UI',sans-serif;letter-spacing:.24em;text-transform:uppercase}
-header{top:6%}footer{bottom:6%}
-.rule{flex:1;height:1px;background:#fff7df55}
-.star{font:28px Georgia}
-@media(max-aspect-ratio:4/5){h1{white-space:normal;text-align:center;font-size:min(26vw,16vh)}em{display:block}header,footer{font-size:9px}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Bruno</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header>
+  <a class="brand" href="index.html">Bruno.</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 <main>
-<canvas aria-hidden="true"></canvas>
-<header><span class="star">✳</span>First light<span class="rule"></span>01 / 01</header>
-<h1>Hi, <em>my name is BRUNO!</em></h1>
-<footer>Day one<span class="rule"></span>A new beginning</footer>
+  <h1>Hi, my name is <em>BRUNO!</em></h1>
+  
+  <a class="button" href="about.html">About me</a>
 </main>
-<script>
-const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
-function draw(){
- const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
- canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
- let seed=71;
- const random=()=> (seed=seed*16807%2147483647)/2147483647;
- function gradient(y,end,stops){
-   const g=ctx.createLinearGradient(0,y,0,end);
-   stops.forEach(([p,color])=>g.addColorStop(p,color));
-   ctx.fillStyle=g;ctx.fillRect(0,y,w,end-y);
- }
- const horizon=h*.71,x=w*.5,r=Math.min(w*.17,h*.125),y=horizon-r*.73;
- gradient(0,horizon,[[0,'#101532'],[.36,'#463568'],[.65,'#b45a83'],[.86,'#ff946f'],[1,'#ffd68a']]);
- for(let i=0;i<w*h/3500;i++){
-   const a=random()*w,b=random()*h*.52,s=random()**4*1.45+.35;
-   ctx.fillStyle='rgba(255,248,211,'+random()+')';
-   ctx.fillRect(a,b,s,s);
-   if(s>1.65){ctx.fillRect(a-3,b+.5,8,.65);ctx.fillRect(a+.5,b-3,.65,8)}
- }
- ctx.shadowColor='#ffb557';ctx.shadowBlur=r*.8;
- ctx.fillStyle='#fff1b9';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
- gradient(horizon,h,[[0,'#f88c75'],[.25,'#914d79'],[.65,'#392e60'],[1,'#101631']]);
- for(let i=0;i<2200;i++){
-   const t=random(),light=random()<.55;
-   ctx.fillStyle=light?'rgba(255,231,157,'+random()*(1-t)+')':'#241b4940';
-   const len=random()*w*.055;
-   ctx.fillRect(light?x+(random()+random()-1)*r*(1+t)-len/2:random()*w,horizon+t*h*.29,len,.4+t*1.8);
- }
- ['#ac5271','#763e68','#452e59','#251f44','#10152f'].forEach((color,j)=>{
-   for(const side of [0,1]){
-     const width=w*([.49,.43,.36,.27,.19][j]+random()*.05);
-     const base=horizon+h*[0,.014,.05,.115,.24][j];
-     ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(side*w,base);
-     let noise=0;
-     for(let i=0;i<=width;i++){
-       const t=i/width;
-       noise=noise*.96+(random()-.5)*.005;
-       const height=(1-t)*(.19+.052*Math.sin(t*10+j*4+side*2)+.017*Math.sin(t*31+j)+noise);
-       ctx.lineTo(side?w-i:i,base-h*height);
-     }
-     ctx.closePath();ctx.fill();
-   }
- });
-}
-draw();window.addEventListener('resize',draw);
-</script>
 </body>
 </html>
