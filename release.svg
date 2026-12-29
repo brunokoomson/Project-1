@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460">
+<rect width="720" height="460" fill="#dedede"/>
+<g transform="rotate(-9 360 230)"><rect x="72" y="15" width="576" height="460" rx="10" fill="#fff"/>
+<text x="119" y="100" font-family="Arial" font-size="32" font-weight="bold" letter-spacing="5">RELEASE PLAN</text>
+<path d="M120 135H600M120 205H600M120 275H600M120 345H600M120 415H600" stroke="#ccc" stroke-width="2"/>
+<path d="M120 170h105m-105 70h150m-150 70h92m-92 70h125" stroke="#aaa" stroke-width="10"/>
+<path d="M300 170h110m-45 70h130m-52 70h94m-25 70h80" stroke="#303030" stroke-linecap="round" stroke-width="22"/>
+<path d="M468 135V415" stroke="#777" stroke-dasharray="6 6" stroke-width="3"/></g></svg>

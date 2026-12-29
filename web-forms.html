@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to help people fix a form error | Bruno Koomson</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="index.html"><span>BK</span> Bruno Koomson</a>
+<button id="toggle" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+<nav id="menu" aria-label="Main">
+<a href="index.html" >Home</a>
+<a href="about.html" >About</a>
+<a href="index.html#services" >Services</a>
+<a href="gallery.html" >Gallery</a>
+<a href="index.html#blog" >Blog</a>
+<a href="contact.html" >Contact</a>
+</nav></div></header>
+<main class="wrap block story">
+<a class="label" href="index.html#blog">← Latest articles</a>
+<h1>How to help people fix a form error</h1>
+<p>By Bruno Koomson &nbsp; / &nbsp; Web development</p>
+<img src="editorial0.jpg" alt="">
+<p>Imagine filling out a booking form and pressing Confirm. The page reloads, your details disappear and a red banner says “Invalid input.” You have to guess what went wrong and start again.</p>
+<p>Keep the details the visitor already entered. If the date is in the past, put a specific message beside it, such as “Choose today or a later date.” Link the message to the field with aria-describedby so screen readers can announce the guidance.</p>
+<p>For a long form, put a short error summary at the top and move keyboard focus to it. Make each item a link to the field that needs attention.</p>
+<p>Try submitting the form with two errors using only your keyboard. Can you find both problems, fix them and complete the booking without retyping anything else?</p>
+<a class="button" href="index.html#blog">More articles ↗</a>
+</main>
+<footer><div class="wrap bar"><span>© Bruno Koomson</span><nav aria-label="Footer"><a href="about.html">About us</a><a href="contact.html">Contact us</a></nav></div></footer>
+</body></html>
