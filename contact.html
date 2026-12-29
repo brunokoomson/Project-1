@@ -18,35 +18,57 @@
 <a href="index.html#blog" >Blog</a>
 <a href="contact.html" aria-current="page">Contact</a>
 </nav></div></header>
-<main class="contact">
-  <h1>Say <em>hello</em></h1>
+<main class="wrap contact">
+  <div class="contact-intro">
+    <div class="label">Contact Bruno Koomson</div>
+    <h1>Let’s talk about your project.</h1>
+    <p>What would you like to build or improve? Tell me who it’s for, where things stand and when you’d like to launch.</p>
+    <a href="index.html#services">Explore my services ↗</a>
+  </div>
   <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+    <h2 class="wide">Project enquiry</h2>
     <label>Name
       <input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*">
     </label>
     <label>Email
       <input type="email" name="email" autocomplete="email" required maxlength="254">
     </label>
+    <label class="wide">Service of interest
+      <select name="service" required>
+        <option value="" disabled selected>Select a service</option>
+        <option value="web">Web Development</option>
+        <option value="mobile">Mobile App Development</option>
+        <option value="cms">Content Management Systems (CMS)</option>
+        <option value="management">Project Management</option>
+      </select>
+    </label>
     <label class="wide">Message
       <textarea name="message" rows="5" required></textarea>
     </label>
     <div class="wide actions">
-      <small id="note">Send opens a draft in your email app for you to review and send.</small>
-      <button class="button" type="submit" aria-describedby="note">Send</button>
+      <small id="note">Review and send your enquiry in your email app.</small>
+      <button class="button" type="submit" aria-describedby="note">Open email draft ↗</button>
     </div>
   </form>
 </main>
 <script>
   const form = document.querySelector('form');
   const message = form.elements.message;
+  const service = form.elements.service;
+  const requested = new URLSearchParams(location.search).get('service');
+  if (requested && [...service.options].some(option => option.value === requested)) {
+    service.value = requested;
+  }
   message.addEventListener('input', () => {
     message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.');
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const { name, email } = form.elements;
-    const body = [message.value.trim(), '', name.value.trim(), email.value].join('\r\n');
-    window.location.href = form.action + '?subject=Website%20message&body=' + encodeURIComponent(body);
+    const topic = service.selectedOptions[0].text;
+    const subject = 'Project enquiry: ' + topic;
+    const body = ['Service: ' + topic, '', message.value.trim(), '', name.value.trim(), email.value].join('\r\n');
+    window.location.href = form.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 </script>
 <footer><div class="wrap bar"><span>© Bruno Koomson</span><nav aria-label="Footer"><a href="about.html">About us</a><a href="contact.html">Contact us</a></nav></div></footer>

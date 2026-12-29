@@ -49,7 +49,7 @@ dialog img{margin:12px 0 0;max-height:72vh;object-fit:contain}
 dialog::backdrop{background:#22222233}
 footer{background:#252525;color:#f5f5f5}
 footer .bar{padding-block:30px}
-.contact{margin:auto;flex:none;text-align:center}
+
 
 @media(max-width:1000px){
  #toggle{display:block}
@@ -64,13 +64,20 @@ footer .bar{padding-block:30px}
 }
 @media(max-width:430px){.textlink{display:block;margin:20px 0 0}footer .bar,footer nav{gap:12px}footer a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.card,.print{transition:none}}
-.contact{width:min(90%,620px);padding:36px 0 10vh}
-.contact h1{font-size:clamp(46px,7vw,78px)}
-.contact em{display:inline}
-.contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;padding:clamp(20px,4vw,34px);background:#f5f5f5;border:1px solid #aaa;border-radius:24px;text-align:left;box-shadow:0 12px 36px #22222233}
-.contact label{font-size:15px;font-weight:600}
-.contact input,.contact textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #aaa;border-radius:10px;background:#f5f5f5;color:inherit;font:400 16px/1.5 "Segoe UI",sans-serif}
-.contact textarea{resize:vertical;min-height:110px}
+.contact{display:grid;grid-template-columns: .85fr 1.15fr;align-items:center;gap:6%;padding-block:clamp(44px,6vw,92px)}
+.contact h1{font-size:clamp(48px,5.5vw,76px);text-wrap:balance}
+.contact-intro p{max-width:42ch}
+.contact-intro a{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:clamp(20px,3vw,40px);background:#f5f5f5;border:1px solid #e4e4e4;border-radius:16px}
+.contact form h2{font-size:30px;margin:0}
+.contact label{font-size:15px;font-weight:600;min-width:0}
+.contact :is(input,textarea,select){display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #999;border-radius:7px;background:white;color:#222;font:400 16px/1.5 "Segoe UI",sans-serif}
+.contact select{cursor:pointer;min-height:50px}
+.contact select:invalid{color:#555}
+.contact .button:hover{background:#000}
+@media(max-width:950px){
+  .contact{grid-template-columns:minmax(0,1fr);gap:32px;max-width:680px}
+}.contact textarea{resize:vertical;min-height:110px}
 .contact form :focus-visible{outline:3px solid #252525;outline-offset:3px}
 .wide{grid-column:1/-1}
 .actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -163,3 +170,4 @@ dialog button{white-space:nowrap;padding:10px}
   .service-gallery{grid-template-columns:1fr;gap:30px}
   .service-gallery .print{font-size:22px}
 }
+
