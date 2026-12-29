@@ -25,7 +25,7 @@
     <p>What would you like to build or improve? Tell me who it’s for, where things stand and when you’d like to launch.</p>
     <a href="index.html#services">Explore my services ↗</a>
   </div>
-  <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+  <form action="https://formsubmit.co/brunokoomson@gmail.com" method="post">
     <h2 class="wide">Project enquiry</h2>
     <label>Name
       <input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*">
@@ -46,9 +46,10 @@
       <textarea name="message" rows="5" required></textarea>
     </label>
     <div class="wide actions">
-      <small id="note">Review and send your enquiry in your email app.</small>
-      <button class="button" type="submit" aria-describedby="note">Open email draft ↗</button>
+      <small id="note">Your enquiry goes to Bruno via FormSubmit.</small>
+      <button class="button" type="submit" aria-describedby="note">Send enquiry ↗</button>
     </div>
+    <div class="wide feedback" role="status" aria-live="polite" aria-atomic="true"></div>
   </form>
 </main>
 <script>
@@ -62,13 +63,51 @@
   message.addEventListener('input', () => {
     message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.');
   });
-  form.addEventListener('submit', event => {
+  const button = form.querySelector('button');
+  const feedback = form.querySelector('.feedback');
+  const originalLabel = button.textContent;
+  form.addEventListener('input', () => {
+    if (!button.disabled) feedback.textContent = '';
+  });
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const { name, email } = form.elements;
+    if (button.disabled) return;
     const topic = service.selectedOptions[0].text;
-    const subject = 'Project enquiry: ' + topic;
-    const body = ['Service: ' + topic, '', message.value.trim(), '', name.value.trim(), email.value].join('\r\n');
-    window.location.href = form.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const payload = {
+      name: form.elements.namedItem('name').value.trim(),
+      email: form.elements.email.value.trim(),
+      service: topic,
+      message: message.value.trim(),
+      _subject: 'Project enquiry: ' + topic
+    };
+    const controls = [...form.elements];
+    controls.forEach(control => control.disabled = true);
+    button.textContent = 'Sending…';
+    feedback.textContent = '';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result.success) ||
+          /activat|confirm your email/i.test(result.message || '')) {
+        throw new Error('Submission unconfirmed');
+      }
+      form.reset();
+      feedback.textContent = 'Thank you! Your enquiry has been submitted. I’ll reply by email.';
+    } catch {
+      feedback.textContent = 'We couldn’t confirm your submission. Your message is still here. Please try again later or email brunokoomson@gmail.com.';
+    } finally {
+      clearTimeout(timer);
+      controls.forEach(control => control.disabled = false);
+      button.textContent = originalLabel;
+    }
   });
 </script>
 <footer><div class="wrap bar"><span>© Bruno Koomson</span><nav aria-label="Footer"><a href="about.html">About us</a><a href="contact.html">Contact us</a></nav></div></footer>

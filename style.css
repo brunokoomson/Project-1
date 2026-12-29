@@ -171,3 +171,7 @@ dialog button{white-space:nowrap;padding:10px}
   .service-gallery .print{font-size:22px}
 }
 
+
+.feedback:empty{display:none}
+.feedback{background:white;border-left:3px solid #222;padding:14px 16px;overflow-wrap:anywhere}
+.contact button:disabled{opacity:.65;cursor:wait}
